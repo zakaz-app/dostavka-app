@@ -1200,7 +1200,7 @@ function openInstall(auto) {
   });
 }
 function offerInstall() {
-  if (!C.pwa || isStandalone() || !isPhoneWidth()) return;
+  if (!C.pwa || isStandalone() || !isPhoneWidth() || window.self !== window.top) return;   // not inside an embed (landing page phone frame)
   let last = 0; try { last = +localStorage.getItem("install-later:" + C.brand.id) || 0; } catch (e) {}
   if (Date.now() - last < 3 * 864e5) return;   // asked in the last 3 days
   setTimeout(() => { if (!layer.children.length) openInstall(true); }, 3500);

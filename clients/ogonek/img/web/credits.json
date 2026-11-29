@@ -1,0 +1,182 @@
+{
+ "c1p1": {
+  "id": "c192755848",
+  "dish": "Пепперони",
+  "query": "pepperoni pizza",
+  "title": "Pizza Tradición Napolitana.jpg",
+  "creator": "Rjcastillo",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pizza_Tradici%C3%B3n_Napolitana.jpg"
+ },
+ "c1p2": {
+  "id": "c29093071",
+  "dish": "Маргарита",
+  "query": "margherita pizza",
+  "title": "Margherita Originale.JPG",
+  "creator": "Mario56",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Margherita_Originale.JPG"
+ },
+ "c1p3": {
+  "id": "c140603666",
+  "dish": "Четыре сыра",
+  "query": "quattro formaggi pizza",
+  "title": "Four Cheese - Pizza 500 2023-11-10.jpg",
+  "creator": "Andy Li",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Four_Cheese_-_Pizza_500_2023-11-10.jpg"
+ },
+ "c1p4": {
+  "id": "c372337",
+  "dish": "Мясная",
+  "query": "pizza",
+  "title": "Eq it-na pizza-margherita sep2005 sml.jpg",
+  "creator": "Valerio Capello at English Wikipedia",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Eq_it-na_pizza-margherita_sep2005_sml.jpg"
+ },
+ "c1p5": {
+  "id": "c160678513",
+  "dish": "Пицца с грибами",
+  "query": "mushroom pizza",
+  "title": "Pepperoni and mushroom pizza - Massachusetts.jpg",
+  "creator": "Daderot",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pepperoni_and_mushroom_pizza_-_Massachusetts.jpg"
+ },
+ "c2p1": {
+  "id": "c14768072",
+  "dish": "Филадельфия",
+  "query": "philadelphia roll",
+  "title": "Philly roll.jpg",
+  "creator": "Quinn Dombrowski",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Philly_roll.jpg"
+ },
+ "c2p2": {
+  "id": "c152290198",
+  "dish": "Калифорния",
+  "query": "california roll",
+  "title": "California roll from Sarku Japan with wasabi and ginger.jpg",
+  "creator": "Ser Amantio di Nicolao",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:California_roll_from_Sarku_Japan_with_wasabi_and_ginger.jpg"
+ },
+ "c3p1": {
+  "id": "c143455200",
+  "dish": "Том ям",
+  "query": "tom yum soup",
+  "title": "Tom Yum mixed with clear soup.jpg",
+  "creator": "Boonlert",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tom_Yum_mixed_with_clear_soup.jpg"
+ },
+ "c3p2": {
+  "id": "c116631216",
+  "dish": "Борщ",
+  "query": "borscht bowl",
+  "title": "A bowl of Borscht soup, made from beets - 20130420-051-of-365 (8666575157).jpg",
+  "creator": "Calgary Reviews from Calgary, Canada",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:A_bowl_of_Borscht_soup,_made_from_beets_-_20130420-051-of-365_(8666575157).jpg"
+ },
+ "c3p3": {
+  "id": "c171361317",
+  "dish": "Куриный суп с лапшой",
+  "query": "soup bowl",
+  "title": "Noodle soup in Asia Bowl 2025-07-26.jpg",
+  "creator": "Andy Li",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Noodle_soup_in_Asia_Bowl_2025-07-26.jpg"
+ },
+ "c4p1": {
+  "id": "c85661941",
+  "dish": "Цезарь с курицей",
+  "query": "caesar salad",
+  "title": "Caesar-salad.jpg",
+  "creator": "Telluride",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Caesar-salad.jpg"
+ },
+ "c4p2": {
+  "id": "c93289723",
+  "dish": "Греческий салат",
+  "query": "greek salad",
+  "title": "Greek salad and Tzatziki.jpg",
+  "creator": "Paasikivi",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Greek_salad_and_Tzatziki.jpg"
+ },
+ "c5p2": {
+  "id": "c48092778",
+  "dish": "Паста карбонара",
+  "query": "spaghetti carbonara",
+  "title": "Espaguetis carbonara.jpg",
+  "creator": "Javier Somoza",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Espaguetis_carbonara.jpg"
+ },
+ "c6p1": {
+  "id": "c10226971",
+  "dish": "Чизкейк",
+  "query": "cheesecake slice",
+  "title": "Cheesecake with slice cut out.jpg",
+  "creator": "Martin van Dam",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cheesecake_with_slice_cut_out.jpg"
+ },
+ "c6p2": {
+  "id": "c172495759",
+  "dish": "Тирамису",
+  "query": "tiramisu",
+  "title": "Dolce Tiramisù monoporzione.jpg",
+  "creator": "Anna.Massini",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Dolce_Tiramis%C3%B9_monoporzione.jpg"
+ },
+ "c7p1": {
+  "id": "c16240840",
+  "dish": "Морс клюквенный",
+  "query": "mors drink",
+  "title": "Mors (ru. Морс - прохладительный негазированный напиток).JPG",
+  "creator": "Schekinov Alexey Victorovich",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mors_(ru._%D0%9C%D0%BE%D1%80%D1%81_-_%D0%BF%D1%80%D0%BE%D1%85%D0%BB%D0%B0%D0%B4%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D0%BD%D0%B5%D0%B3%D0%B0%D0%B7%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BD%D0%B0%D0%BF%D0%B8%D1%82%D0%BE%D0%BA).JPG"
+ },
+ "c7p2": {
+  "id": "c116528478",
+  "dish": "Лимонад",
+  "query": "lemonade",
+  "title": "Tbilisi, Lagidze lemonade, Georgia.jpg",
+  "creator": "Vyacheslav Argenberg",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tbilisi,_Lagidze_lemonade,_Georgia.jpg"
+ },
+ "c2p3": {
+  "id": "c7680662",
+  "dish": "Ролл с угрём",
+  "query": "unagi roll",
+  "title": "Shiki unagi roll.JPG",
+  "creator": "BrokenSphere",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Shiki_unagi_roll.JPG"
+ },
+ "c2p4": {
+  "id": "c83133371",
+  "dish": "Запечённый ролл с лососем",
+  "query": "salmon sushi roll",
+  "title": "Smoked Salmon Sushi Roll - Tokui Sushi (2741121024).jpg",
+  "creator": "Alpha from Melbourne, Australia",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Smoked_Salmon_Sushi_Roll_-_Tokui_Sushi_(2741121024).jpg"
+ },
+ "c5p1": {
+  "id": "c60464008",
+  "dish": "Бургер классический",
+  "query": "cheeseburger",
+  "title": "Cheeseburger with onions at Hatfield Heath Festival 2017.jpg",
+  "creator": "Acabashi",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cheeseburger_with_onions_at_Hatfield_Heath_Festival_2017.jpg"
+ }
+}
