@@ -534,6 +534,8 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -.02em; margin: 0; text-wrap: bal
 (() => {
 "use strict";
 const C = JSON.parse(document.getElementById("app-config").textContent);
+// words that differ by kind of shop (a café by default; a flower shop sets its own in the config)
+const W = Object.assign({ hello: "Что закажем?", got: "Кафе получило заказ", accepted: "Кафе приняло заказ", paused: "Кафе сейчас не принимает заказы", cancelledBy: "Кафе отменило заказ", making: "Готовим", makingSub: "Повар уже взялся за дело", enjoy: "Приятного аппетита", cancelled: "Отменён кафе" }, C.words || {});
 
 /* ── helpers ── */
 const $ = (s, r = document) => r.querySelector(s);
@@ -731,7 +733,7 @@ function liveStrip() {
   const st = orderStage(o); if (st >= 3 && Date.now() - (o.doneAt || o.created) > 60000 * 3) return "";
   if (o.cancelled) return `<button class="live" id="liveBtn"><span class="lv-ic">${ic("x")}</span><span><b>Заказ №${o.num} · отменён</b><small>Позвоните нам: ${esc(C.contacts.phone)}</small></span>${ic("chev")}</button>`;
   const s = stagesFor(o)[st];
-  return `<button class="live" id="liveBtn"><span class="lv-ic">${ic(STAGE_ICONS[st])}</span><span><b>Заказ №${o.num} · ${esc(s.title)}</b><small>${st < 3 ? (o.mode === "pickup" ? "Будет готово к " : "Привезём к ") + o.eta : "Приятного аппетита"}</small></span>${ic("chev")}</button>`;
+  return `<button class="live" id="liveBtn"><span class="lv-ic">${ic(STAGE_ICONS[st])}</span><span><b>Заказ №${o.num} · ${esc(s.title)}</b><small>${st < 3 ? (o.mode === "pickup" ? "Будет готово к " : "Привезём к ") + o.eta : W.enjoy}</small></span>${ic("chev")}</button>`;
 }
 function renderMenu() {
   const v = $("#v-menu");
@@ -745,7 +747,7 @@ function renderMenu() {
     ${C.pitch && C.pitch.enabled ? `<button class="demo-ribbon" id="ribbon"><i></i>${esc(C.pitch.eyebrow)}<span>Что это?</span></button>` : ""}
     <div class="mode ${S.mode === "pickup" ? "pickup" : ""}" id="mode"><i class="knob"></i><button data-mode="delivery" class="${S.mode === "delivery" ? "on" : ""}">Доставка</button><button data-mode="pickup" class="${S.mode === "pickup" ? "on" : ""}">${pickupLabel()}</button></div>
     <div class="addr" id="addrLine"></div>
-    <div class="hello"><small>${greeting()}</small><h1>Что закажем?</h1></div>
+    <div class="hello"><small>${greeting()}</small><h1>${esc(W.hello)}</h1></div>
     <div id="liveWrap">${liveStrip()}</div>
     <label class="search">${ic("search")}<input id="q" type="search" placeholder="${esc(C.brand.searchHint || "Найти блюдо…")}" autocomplete="off"></label>
   </div>
@@ -985,7 +987,7 @@ function fmtPhone(v) {
   return s;
 }
 function openCheckout() {
-  if (L.open === false) { toast("Кафе сейчас не принимает заказы"); return; }
+  if (L.open === false) { toast(W.paused); return; }
   const gone = Object.values(S.cart).filter(l => stopped(l.id));
   if (gone.length) { toast("Закончилось: " + gone.map(l => P[l.id].name).join(", ")); return; }
   const t = totals(), f = S.form, del = S.mode === "delivery";
@@ -1053,10 +1055,10 @@ const orderStage = o => {
   return Math.min(3, Math.floor((Date.now() - (o.solo ? o.soloAt : o.created)) / STAGE_MS));
 };
 const waiting = o => o.live && !o.solo && !o.acked && !o.cancelled;
-const stageTitle = o => o.cancelled ? "Отменён кафе" : stagesFor(o)[orderStage(o)].title;
+const stageTitle = o => o.cancelled ? W.cancelled : stagesFor(o)[orderStage(o)].title;
 const stagesFor = o => o.mode === "pickup"
-  ? [{ title: waiting(o) ? "Ждём подтверждения" : "Заказ принят", sub: waiting(o) ? "Кафе получило заказ" : "Кафе приняло заказ" }, { title: "Готовим", sub: "Повар уже взялся за дело" }, { title: "Можно забирать", sub: C.contacts.address }, { title: "Выдан", sub: "Приятного аппетита" }]
-  : [{ title: waiting(o) ? "Ждём подтверждения" : "Заказ принят", sub: waiting(o) ? "Кафе получило заказ" : "Кафе приняло заказ" }, { title: "Готовим", sub: "Повар уже взялся за дело" }, { title: "Курьер в пути", sub: "Едет к вам" }, { title: "Доставлен", sub: "Приятного аппетита" }];
+  ? [{ title: waiting(o) ? "Ждём подтверждения" : "Заказ принят", sub: waiting(o) ? W.got : W.accepted }, { title: W.making, sub: W.makingSub }, { title: "Можно забирать", sub: C.contacts.address }, { title: "Выдан", sub: W.enjoy }]
+  : [{ title: waiting(o) ? "Ждём подтверждения" : "Заказ принят", sub: waiting(o) ? W.got : W.accepted }, { title: W.making, sub: W.makingSub }, { title: "Курьер в пути", sub: "Едет к вам" }, { title: "Доставлен", sub: W.enjoy }];
 let trackTimer;
 function openTrack() {
   const o = S.order; if (!o) return;
@@ -1066,7 +1068,7 @@ function openTrack() {
   const draw = () => {
     if (o.cancelled) {
       el.innerHTML = `<div class="pad" style="display:flex;align-items:center;gap:12px;padding-top:12px"><button class="iconbtn" id="tClose" aria-label="Закрыть">${ic("x")}</button><span style="font-weight:500">Заказ №${o.num}</span></div>
-        <div class="body pad"><div class="orb">${ic("x")}</div><h2>Заказ отменён</h2><p class="eta">Кафе отменило заказ${o.reason ? ": " + esc(o.reason) : ""}</p>
+        <div class="body pad"><div class="orb">${ic("x")}</div><h2>Заказ отменён</h2><p class="eta">${esc(W.cancelledBy)}${o.reason ? ": " + esc(o.reason) : ""}</p>
         <div class="block"><div class="list-row"><span class="ico">${ic("phone")}</span><span><b>Позвоните нам</b><small style="user-select:all">${esc(C.contacts.phone)}</small></span></div></div>
         <div style="margin-top:14px"><button class="cta" id="tAgain">Вернуться в меню</button></div></div>`;
       $("#tClose", el).onclick = close; $("#tAgain", el).onclick = () => { close(); setTab("menu"); };
