@@ -16,7 +16,8 @@
   "primary": "#141414",
   "onPrimary": "#FFFFFF",
   "accent": "#D9467A",
-  "stage": "#EAE8E5"
+  "stage": "#EAE8E5",
+  "photoRatio": "1 / 1"
  },
  "fonts": {
   "body": "Onest:wght@400;500;600;700"

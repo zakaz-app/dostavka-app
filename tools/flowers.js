@@ -49,6 +49,7 @@ if (mode === "patch") {
   const c = JSON.parse(fs.readFileSync(file, "utf8"));
   const q = c.brand.name.includes("«") ? c.brand.name : `«${c.brand.name}»`;
   c.brand.tagline = "Цветы и букеты";
+  c.theme.photoRatio = "1 / 1";   // bouquet photos are square and tall: a 4:3 card cuts off their top and bottom
   c.brand.searchHint = "розы, букеты…";
   c.words = { hello: "Кого порадуем?", got: "Магазин получил заказ", accepted: "Магазин принял заказ", paused: "Магазин сейчас не принимает заказы", cancelledBy: "Магазин отменил заказ", cancelled: "Отменён магазином", making: "Собираем букет", makingSub: "Флорист уже собирает ваш букет", enjoy: "Пусть радует!" };
   c.pitch.lead = "Мы перенесли ваш каталог в приложение: ваши букеты, цены и фото. Клиент заказывает за минуту, без звонка и без комиссии маркетплейсов.";
@@ -62,7 +63,7 @@ if (mode === "patch") {
   const a = c.assistant;
   a.greeting = "Здравствуйте! Подскажу с выбором букета, доставкой и оплатой.";
   a.quick = ["Что посоветуете?", "Сколько ехать?", "Можно открытку?", "До скольки работаете?"];
-  a.faq = a.faq.filter(x => !x.keys.includes("аллерг") && !x.keys.includes("спасибо"));
+  a.faq = a.faq.filter(x => !["аллерг", "спасибо", "открытк", "свеж"].some(k => x.keys.includes(k)));   // safe to run twice
   a.faq.find(x => x.keys.includes("посовет")).a = "Чаще всего берут вот эти:";
   a.faq.find(x => x.keys.includes("доставк")).a = "Привозим за 60–120 минут, можно к точному времени. Доставка 350 ₽, от 5 000 ₽ бесплатно.";
   a.faq.push({ keys: ["открытк", "записк", "подпис", "анонимн"], a: "Да, добавим открытку с вашим текстом бесплатно. Напишите текст в комментарии к заказу. Можем доставить анонимно." });
